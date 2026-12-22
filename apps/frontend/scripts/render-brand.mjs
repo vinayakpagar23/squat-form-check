@@ -19,6 +19,7 @@ const OUTPUTS = [
   { template: 'icon.html', file: 'icon-512.png', size: [512, 512], scale: 1 },
   { template: 'icon.html', file: 'icon-192.png', size: [512, 512], scale: 192 / 512 },
   { template: 'icon.html', file: 'apple-touch-icon.png', size: [512, 512], scale: 180 / 512 },
+  { template: 'icon-maskable.html', file: 'icon-maskable-512.png', size: [512, 512], scale: 1 },
 ];
 
 const favicon = (await readFile(path.join(PUBLIC, 'favicon.svg'), 'utf8')).trim();
