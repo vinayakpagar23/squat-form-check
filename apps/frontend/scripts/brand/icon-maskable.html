@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Android adaptive icon: the launcher crops it to a circle or squircle, so the logo sits inside
+     the middle 70%. Rebuild with: npm run brand -w @sfc/frontend -->
+<html>
+  <head>
+    <style>
+      * {
+        margin: 0;
+      }
+      body {
+        width: 512px;
+        height: 512px;
+        background: #0f172a;
+        display: grid;
+        place-items: center;
+      }
+      svg {
+        width: 358px;
+        height: 358px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    {{FAVICON_SQUARE}}
+  </body>
+</html>
