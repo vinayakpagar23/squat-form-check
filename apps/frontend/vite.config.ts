@@ -18,7 +18,7 @@ export default defineConfig({
     sourcemap: true,
   },
   test: {
-    name: 'web',
+    name: 'frontend',
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],

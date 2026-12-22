@@ -13,7 +13,7 @@ import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-import local from './apps/api/eslint-rules/index.js';
+import local from './apps/backend/eslint-rules/index.js';
 
 const ROOT = import.meta.dirname;
 
@@ -29,7 +29,7 @@ const ISOMORPHIC_BANNED = {
 };
 
 export default defineConfig(
-  globalIgnores(['**/dist/**', '**/coverage/**', 'apps/web/public/**']),
+  globalIgnores(['**/dist/**', '**/coverage/**', 'apps/frontend/public/**']),
 
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
@@ -125,17 +125,20 @@ export default defineConfig(
 
   {
     name: 'project/node',
-    files: ['apps/api/**', ...CONFIG_FILES, 'api/**'],
+    files: ['apps/backend/**', ...CONFIG_FILES, 'api/**'],
     languageOptions: { globals: globals.node },
   },
 
   {
     name: 'project/root-tooling',
-    files: [...CONFIG_FILES, 'api/**', 'apps/api/eslint-rules/**'],
+    files: [...CONFIG_FILES, 'api/**', 'apps/backend/eslint-rules/**'],
     rules: {
       'import-x/no-extraneous-dependencies': [
         'error',
-        { devDependencies: true, packageDir: [ROOT, `${ROOT}/apps/api`, `${ROOT}/apps/web`] },
+        {
+          devDependencies: true,
+          packageDir: [ROOT, `${ROOT}/apps/backend`, `${ROOT}/apps/frontend`],
+        },
       ],
     },
   },
@@ -149,21 +152,21 @@ export default defineConfig(
 
   {
     name: 'project/api',
-    files: ['apps/api/**/*.ts'],
+    files: ['apps/backend/**/*.ts'],
     plugins: { local, n },
     rules: {
       'local/sequelize-table-prefix': 'error',
       'no-restricted-imports': [
         'error',
-        { patterns: [{ group: ['**/apps/web/**', '@sfc/web', 'react', 'react-dom'] }] },
+        { patterns: [{ group: ['**/apps/frontend/**', '@sfc/frontend', 'react', 'react-dom'] }] },
       ],
     },
   },
 
   {
     name: 'project/api-src',
-    files: ['apps/api/src/**/*.ts'],
-    ignores: ['apps/api/src/config/**'],
+    files: ['apps/backend/src/**/*.ts'],
+    ignores: ['apps/backend/src/config/**'],
     rules: {
       'n/no-process-env': 'error',
       'local/no-raw-query': 'error',
@@ -173,7 +176,7 @@ export default defineConfig(
 
   {
     name: 'project/api-repositories',
-    files: ['apps/api/src/**/*.repository.ts'],
+    files: ['apps/backend/src/**/*.repository.ts'],
     rules: {
       'local/repository-write-needs-transaction': 'error',
     },
@@ -181,7 +184,7 @@ export default defineConfig(
 
   {
     name: 'project/web',
-    files: ['apps/web/src/**/*.{ts,tsx}'],
+    files: ['apps/frontend/src/**/*.{ts,tsx}'],
     extends: [
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
@@ -196,7 +199,7 @@ export default defineConfig(
             name,
             message: 'Server-only package.',
           })),
-          patterns: [{ group: ['**/apps/api/**', '@sfc/api'] }],
+          patterns: [{ group: ['**/apps/backend/**', '@sfc/backend'] }],
         },
       ],
       'no-restricted-syntax': [
@@ -215,13 +218,13 @@ export default defineConfig(
 
   {
     name: 'project/web-config',
-    files: ['apps/web/src/config/**'],
+    files: ['apps/frontend/src/config/**'],
     rules: { 'no-restricted-syntax': 'off' },
   },
 
   {
     name: 'project/web-logger',
-    files: ['apps/web/src/lib/logger/**'],
+    files: ['apps/frontend/src/lib/logger/**'],
     rules: { 'no-console': 'off' },
   },
 

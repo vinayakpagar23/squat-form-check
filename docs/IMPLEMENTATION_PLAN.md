@@ -27,7 +27,7 @@ D5–D7 are defaults. Change them before Phase 0 if needed.
 
 ## 2. Tech stack
 
-**Web (`apps/web`)**
+**Frontend (`apps/frontend`)**
 
 - React, TypeScript, Vite
 - Tailwind CSS, shadcn/ui, lucide-react icons
@@ -37,7 +37,7 @@ D5–D7 are defaults. Change them before Phase 0 if needed.
 - Canvas 2D overlays drawn in sync through `requestVideoFrameCallback`
 - Vitest, Testing Library, Playwright
 
-**API (`apps/api`)**
+**Backend (`apps/backend`)**
 
 - Node LTS, Express, TypeScript, with the same module layout as rms-backend
 - Sequelize + sequelize-typescript, `pg`, Umzug migrations
@@ -67,7 +67,7 @@ D5–D7 are defaults. Change them before Phase 0 if needed.
 ```
 squat-coach/
 ├── apps/
-│   ├── web/
+│   ├── frontend/
 │   │   ├── public/mediapipe/            # self-hosted wasm + pose model
 │   │   └── src/
 │   │       ├── config/                  # env access (only place that reads import.meta.env)
@@ -87,7 +87,7 @@ squat-coach/
 │   │           ├── pose/  bar/  smoothing/  quality/
 │   │           ├── overlay/
 │   │           └── export/              # annotated WebM download
-│   └── api/
+│   └── backend/
 │       ├── database/
 │       │   ├── migrate.ts               # Umzug runner, scopes: master | app | audit
 │       │   ├── lib/                     # storage, prompter, generator (ported from RMS)
@@ -119,7 +119,7 @@ squat-coach/
 ├── eslint.config.mjs  tsconfig.base.json  .prettierrc  .commitlintrc.json  .simple-git-hooks.js
 ├── api/index.js                 # Vercel function entry, re-exports the bundled API
 ├── vercel.json                  # build, rewrites, security headers for the web app
-├── package.json  README.md       # env example lives next to the app that reads it (apps/api/.env.example)
+├── package.json  README.md       # env example lives next to the app that reads it (apps/backend/.env.example)
 ```
 
 ---
@@ -164,7 +164,7 @@ squat-coach/
 | Security   | `eslint-plugin-security` (except `detect-object-injection`, which is too noisy), `no-eval`, `no-new-func`, and `no-restricted-syntax` banning `dangerouslySetInnerHTML`                                |
 | React      | `react-hooks` recommended (includes rules-of-hooks and exhaustive-deps), `react-refresh`, `jsx-a11y-x` recommended                                                                                     |
 
-**Local rules (`apps/api/eslint-rules/`)**
+**Local rules (`apps/backend/eslint-rules/`)**
 
 1. `sequelize-table-prefix`: ported from RMS. Table names must be snake_case and start with `mst_`, `tr_` or `audit_`.
 2. `no-raw-query`: blocks `sequelize.query`, `QueryTypes` and `sequelize.literal` under `src/`. `database/` is exempt.
