@@ -43,7 +43,7 @@ const devFormat = format.printf(({ level, message, timestamp, ...meta }) => {
 export const logger = createLogger({
   level: ENV.LOG_LEVEL,
   silent: APP_CONFIG.isTest,
-  defaultMeta: { service: 'api', version: APP_CONFIG.version },
+  defaultMeta: { service: 'backend', version: APP_CONFIG.version },
   format: APP_CONFIG.isProduction
     ? format.combine(enrich(), format.timestamp(), format.json())
     : format.combine(

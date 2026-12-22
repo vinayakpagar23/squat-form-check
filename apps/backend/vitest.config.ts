@@ -7,7 +7,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   test: {
-    name: 'api',
+    name: 'backend',
     environment: 'node',
     include: ['src/**/*.test.ts', 'eslint-rules/**/*.test.js'],
   },
