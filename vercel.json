@@ -9,11 +9,11 @@
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|mediapipe/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/|mediapipe/).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

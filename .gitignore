@@ -13,3 +13,6 @@ coverage/
 
 # Local working notes, never committed
 notes/
+
+# Downloaded at build time by apps/frontend/scripts/prepare-mediapipe.mjs
+apps/frontend/public/mediapipe/

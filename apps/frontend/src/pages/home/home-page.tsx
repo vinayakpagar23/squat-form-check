@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { AnalyzeFlow } from './analyze/analyze-flow';
 import { ServerStatus } from './server-status';
 
 const STEPS = [
@@ -39,5 +40,7 @@ export const HomePage = (): ReactElement => (
         </li>
       ))}
     </ol>
+
+    <AnalyzeFlow />
   </main>
 );
