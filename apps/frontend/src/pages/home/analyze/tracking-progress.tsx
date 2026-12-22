@@ -4,7 +4,7 @@ import { BUTTON } from '@/lib/ui/styles';
 import type { TAnalysisProgress, TAnalysisStage } from '@/vision/analyze-video';
 
 const STAGE_LABEL: Record<TAnalysisStage, string> = {
-  loading_model: 'Loading the pose model (first visit only, about 25 MB)…',
+  loading_model: 'Loading the pose model (first visit only, about 12 MB)…',
   tracking: 'Tracking joints and bar, frame by frame…',
   finishing: 'Cleaning up the tracks…',
 };
