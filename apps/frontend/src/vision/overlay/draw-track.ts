@@ -1,4 +1,4 @@
-import type { TLandmark, TTrack, TTrackFrame, TTrackPoint } from '@sfc/shared';
+import type { TLandmark, TRep, TTrack, TTrackFrame, TTrackPoint } from '@sfc/shared';
 import { SAMPLE_FPS } from '@sfc/shared';
 
 const SEGMENTS: ReadonlyArray<readonly [TLandmark, TLandmark]> = [
@@ -91,11 +91,31 @@ const drawBarPath = (
   if (current) dot(ctx, size, current, OVERLAY_COLORS.bar, 8);
 };
 
+// Which rep a frame belongs to, so the video says what the findings refer to.
+export const repLabelAt = (index: number, reps: readonly TRep[]): string | null => {
+  const rep = reps.find(({ start, end }) => index >= start.frame && index <= end.frame);
+  if (!rep) return null;
+  return Math.abs(index - rep.bottom.frame) <= 1 ? `Rep ${rep.rep} · bottom` : `Rep ${rep.rep}`;
+};
+
+const drawLabel = (ctx: CanvasRenderingContext2D, text: string): void => {
+  ctx.setLineDash([]);
+  ctx.font = '600 14px system-ui, sans-serif';
+  const width = ctx.measureText(text).width + 16;
+  ctx.fillStyle = OVERLAY_COLORS.outline;
+  ctx.beginPath();
+  ctx.roundRect(10, 10, width, 26, 6);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(text, 18, 28);
+};
+
 export const drawTrack = (
   ctx: CanvasRenderingContext2D,
   size: TSize,
   track: TTrack,
   timeS: number,
+  reps: readonly TRep[] = [],
 ): void => {
   ctx.clearRect(0, 0, size.width, size.height);
   ctx.lineCap = 'round';
@@ -103,4 +123,6 @@ export const drawTrack = (
   const frame = track.frames[index];
   drawBarPath(ctx, size, track.frames, index);
   if (frame) drawBody(ctx, size, frame);
+  const label = repLabelAt(index, reps);
+  if (label) drawLabel(ctx, label);
 };
