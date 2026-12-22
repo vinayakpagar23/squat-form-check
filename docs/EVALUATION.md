@@ -27,7 +27,8 @@ has no barbell, so the bar checks are "cannot assess" by design, not because tra
 | 144p clip            | refused before tracking: "Use at least 360p so joints can be found." |     |         |               |              |
 
 Times are from tapping "Analyse" to the finished report, on the local dev server, after the pose
-model was cached. The first visit also downloads about 38 MB (model and runtime) once.
+model was cached. The first visit also downloads 12.4 MB (pose model and runtime, compressed),
+measured on the live site; after that it is cached.
 
 **Common sample.** All three reps fail depth: the hip stops about half a thigh length above the
 knee. Back angle (56°), knee position, pause, heels and hip drive pass. Hip drive on rep 1 sits
@@ -48,7 +49,7 @@ and the bar drifts forward about 0.6 foot lengths. Back angle, pause, heels and 
 instead of reading camera motion as lifter motion. Four of six depths land between the knee centre and
 the estimated top of the kneecap and are reported as too close to call. The back is 62–66° on every
 rep, which fails the document's "about 45°". That is expected for a goblet squat; the document
-teaches the low-bar back squat, and the AI writer is told to say so (see Limitations).
+teaches the low-bar back squat. The AI writer is told to say so, but did not in testing (see AI wording).
 
 ![Dumbbell grid](evidence/screens/difficult-2-grid.jpg)
 
@@ -91,6 +92,43 @@ tapped spot is treated as the bar's position. Bar path is stable because it only
 relative to the tap. Taps on the plain black plate lose the bar, and the app then says so instead of
 guessing. The tap screen now asks for the bar end in the middle of the plate and explains why.
 
+## Several videos in one session
+
+The runs above each used a fresh page. Uploading videos one after another in the same page exposed
+a bug: every video after the first failed with "Tracking stopped unexpectedly", because the pose
+model's frame clock restarted for each video (details in [How I used AI](AI_USAGE.md)). After the
+fix, four videos in a row (barbell, barbell again, dumbbell, sample) all produced reports locally,
+and three in a row did on the live site.
+
+## AI wording
+
+The runs above used the wording from the rule files. With a Gemini key set
+(`gemini-flash-lite-latest`, which resolved to `gemini-3.5-flash-lite`), I ran the three saved tracks
+through the backend:
+
+| Video              | Written by                             | Time   | Findings covered |
+| ------------------ | -------------------------------------- | ------ | ---------------- |
+| Barbell back squat | rule files: Gemini answered 503 (busy) | 3.4 s  | 16 / 16          |
+| Common sample      | Gemini                                 | 6.0 s  | 24 / 24          |
+| Dumbbell           | Gemini                                 | 10.1 s | 48 / 48          |
+
+What I checked in the Gemini text:
+
+- **Verdicts unchanged** and every finding covered; the backend rejects anything else.
+- **Real numbers quoted**, for example "back angle measured at 56 degrees" and "0.27 seconds at the
+  bottom".
+- **App numbers labelled as the app's**: "within the app's range of 15 degrees from the document's
+  target of about 45 degrees".
+- **"Cannot assess" explained**: "the camera moved, so movement in the picture is not your movement".
+- **Every action ends with reference pages**, for example "ref. p. 22, 32, 33, 35".
+
+One miss: on the goblet-squat video the summary says to lean forward towards 45°, without the
+caveat `SKILL.md` asks for, that the document's angle is for the low-bar back squat. The verdict is
+right by the document; the advice could mislead someone doing a different lift.
+
+On the live site, one of three quick calls got Gemini wording and two fell back to the rule wording
+after Google refused the request. The report says which writer was used.
+
 ## Changing a rule
 
 Reviewers may change a rule in the document. To see the effect without a browser:
@@ -115,7 +153,9 @@ number of 40) stops the build with the file and the field named.
 - **Angled camera not detected.** The sample is filmed at a slight angle and the angled-view check did
   not fire. Angles and forward-back distances on that video are slightly distorted.
 - **Lift type.** The skill is for the low-bar back squat. Goblet, front and bodyweight squats are
-  judged against the same 45° back angle, which they are not meant to meet.
+  judged against the same 45° back angle, which they are not meant to meet. The AI wording doesn't
+  reliably add that caveat (see AI wording).
+- **AI wording falls back often on the free tier.** There is no retry when Google is busy.
 - **Small sample.** Three usable videos, one with a barbell. The app-set limits (bar drift, knee
   travel, pause length) were chosen from the document's wording, not fitted to data.
 
