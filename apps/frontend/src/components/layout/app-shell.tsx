@@ -4,6 +4,7 @@ import { PlusIcon } from '@/lib/ui/icons';
 import { BUTTON } from '@/lib/ui/styles';
 import { useScrolled } from '@/lib/ui/use-scrolled';
 
+import { AndroidDownload } from './android-download';
 import { StepIndicator } from './step-indicator';
 import { ThemeToggle } from './theme-toggle';
 
@@ -49,6 +50,7 @@ export const AppShell = ({
           </span>
           {progress ? <StepIndicator steps={progress.steps} current={progress.current} /> : null}
           <div className="flex shrink-0 items-center gap-1.5">
+            <AndroidDownload />
             <ThemeToggle />
             {onNewVideo ? (
               <button type="button" onClick={onNewVideo} className={BUTTON.secondarySmall}>

@@ -29,6 +29,16 @@ video can't show something (no bar, camera moving, joint hidden, too close to ca
 
 <img src="docs/screens/phone-dark-finding.jpg" alt="A finding on a phone, dark mode" width="300">
 
+## Use it on a phone
+
+- **Android:** download the app from
+  [squat-form-check.vercel.app/squat-form-check.apk](https://squat-form-check.vercel.app/squat-form-check.apk).
+  It isn't from the Play Store, so Android asks you to allow installs from Chrome, and Play Protect may
+  ask you to confirm. The app opens the live site full-screen, so it updates with every deploy.
+- **iPhone:** open the site in Safari, tap Share, then **Add to Home Screen**.
+
+Tracking runs on the phone itself, so it is slower than on a laptop, especially on older phones.
+
 ## The skill
 
 The reference document is turned into 19 rules in [`packages/squat-skill`](packages/squat-skill):

@@ -1,5 +1,7 @@
 import type { ReactElement, ReactNode } from 'react';
 
+import { InstallHint } from './install-hint';
+
 const STEPS = [
   {
     title: 'Film from the side',
@@ -29,6 +31,7 @@ export const Intro = ({ children }: { children: ReactNode }): ReactElement => (
       </p>
     </div>
     {children}
+    <InstallHint />
     <h2 className="sr-only">How it works</h2>
     <ol className="grid max-w-3xl gap-4 sm:grid-cols-3">
       {STEPS.map((step, index) => (
