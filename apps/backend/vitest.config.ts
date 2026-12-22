@@ -9,6 +9,6 @@ export default defineConfig({
   test: {
     name: 'backend',
     environment: 'node',
-    include: ['src/**/*.test.ts', 'eslint-rules/**/*.test.js'],
+    include: ['src/**/*.test.ts'],
   },
 });

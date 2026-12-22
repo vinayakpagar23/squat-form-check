@@ -24,12 +24,12 @@ The frontend dev server proxies `/api` to the backend, so both run on one origin
 
 ## Scripts
 
-| Command              | What it does                                                             |
-| -------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`        | Backend and frontend with reload                                         |
-| `npm test`           | Every test in every workspace                                            |
-| `npm run lint`       | ESLint, including the project's own rules in `apps/backend/eslint-rules` |
-| `npm run type-check` | `tsc` in each workspace                                                  |
-| `npm run build`      | Builds the frontend and bundles the backend                              |
+| Command              | What it does                                |
+| -------------------- | ------------------------------------------- |
+| `npm run dev`        | Backend and frontend with reload            |
+| `npm test`           | Every test in every workspace               |
+| `npm run lint`       | ESLint across every workspace               |
+| `npm run type-check` | `tsc` in each workspace                     |
+| `npm run build`      | Builds the frontend and bundles the backend |
 
 Commits must follow [Conventional Commits](https://www.conventionalcommits.org). Git hooks lint staged files on commit and type-check on push.
