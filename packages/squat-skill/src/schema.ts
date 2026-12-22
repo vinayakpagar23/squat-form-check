@@ -101,6 +101,9 @@ export const skillSchema = manifestSchema.extend({
   rules: z.array(ruleSchema).min(1),
 });
 
+// The skill as the app serves it: the agent instructions stay on the server.
+export const publicSkillSchema = skillSchema.omit({ instructions: true });
+
 export type TSideViewStatus = (typeof SIDE_VIEW_STATUSES)[number];
 export type TRepPhase = (typeof REP_PHASES)[number];
 export type TValueSource = (typeof VALUE_SOURCES)[number];
@@ -109,6 +112,7 @@ export type TMetric = TCheck['metric'];
 export type TRule = z.infer<typeof ruleSchema>;
 export type TManifest = z.infer<typeof manifestSchema>;
 export type TSkill = z.infer<typeof skillSchema>;
+export type TPublicSkill = z.infer<typeof publicSkillSchema>;
 
 export type TParam = {
   value: number;
@@ -120,6 +124,11 @@ export type TParam = {
 export const checkParams = (check: TCheck): [string, TParam][] => {
   const params: Record<string, TParam> = check.params;
   return Object.entries(params);
+};
+
+export const toPublicSkill = (skill: TSkill): TPublicSkill => {
+  const { name, version, document, hash, rules } = skill;
+  return { name, version, document, hash, rules };
 };
 
 export const toPdfPage = (refPageNumber: number): number => refPageNumber + PDF_PAGE_OFFSET;
