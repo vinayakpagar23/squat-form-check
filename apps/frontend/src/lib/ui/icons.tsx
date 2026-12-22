@@ -29,3 +29,7 @@ export const MoonIcon = (): ReactElement => (
 export const PrintIcon = (): ReactElement => (
   <Icon d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z" />
 );
+
+export const PhoneDownloadIcon = (): ReactElement => (
+  <Icon d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 7v7M9 11l3 3 3-3M11 18h2" />
+);

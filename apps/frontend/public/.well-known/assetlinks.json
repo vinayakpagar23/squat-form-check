@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vinayakpagar.squatformcheck",
+      "sha256_cert_fingerprints": [
+        "0E:85:5B:4A:54:1D:C2:EA:66:B2:21:D6:8F:CB:8E:C9:F4:D4:A4:E3:0E:62:63:07:E6:48:92:21:40:D1:D3:92"
+      ]
+    }
+  }
+]
