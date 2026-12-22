@@ -1,6 +1,7 @@
 import type { TRep, TTrack } from '@sfc/shared';
 import { type ReactElement, type Ref, useEffect, useRef } from 'react';
 
+import { showFirstFrame } from '@/lib/ui/video';
 import { drawTrack, OVERLAY_COLORS } from '@/vision/overlay/draw-track';
 import type { TVideoInfo } from '@/vision/types';
 
@@ -54,16 +55,30 @@ export const AnnotatedVideo = ({ url, info, track, reps, ref }: TProps): ReactEl
 
   return (
     <figure className="flex flex-col gap-3">
+      {/* On phones the video is capped to about a third of the screen so the findings stay
+          visible under it; on wide screens it fills its column. */}
       <div
-        className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl bg-black"
-        style={{ aspectRatio: `${info.width} / ${info.height}` }}
+        className="relative mx-auto w-[min(100%,calc(34vh*var(--ratio)))] overflow-hidden rounded-xl bg-black shadow-sm lg:w-full lg:max-w-md"
+        style={{
+          aspectRatio: `${info.width} / ${info.height}`,
+          '--ratio': info.width / info.height,
+        }}
       >
-        <video ref={setVideo} src={url} controls muted playsInline className="h-full w-full" />
+        <video
+          ref={setVideo}
+          src={url}
+          controls
+          muted
+          playsInline
+          preload="auto"
+          onLoadedMetadata={showFirstFrame}
+          className="h-full w-full"
+        />
         <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full" />
       </div>
 
       <figcaption>
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-slate-600">
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted lg:text-sm">
           <li className="flex items-center gap-2">
             <span className="size-3 rounded-full" style={{ background: OVERLAY_COLORS.body }} />
             Measured joint (solid line)

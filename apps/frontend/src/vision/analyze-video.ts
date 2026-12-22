@@ -4,6 +4,7 @@ import { BarTracker } from './bar/bar-tracker';
 import { FrameReader } from './frames/frame-reader';
 import { loadPoseDetector } from './pose/pose-detector';
 import { buildTrack } from './track/build-track';
+import { canRunTracking, TrackingError } from './tracking-error';
 import type { TNormalizedPoint, TRawBar, TRawFrame, TVideoInfo } from './types';
 
 export type TAnalysisStage = 'loading_model' | 'tracking' | 'finishing';
@@ -30,7 +31,11 @@ export const analyzeVideo = async ({
   signal,
 }: TAnalyzeInput): Promise<TTrack> => {
   onProgress({ stage: 'loading_model', done: 0, total: 1 });
-  const [detector, reader] = await Promise.all([loadPoseDetector(), FrameReader.open(url, info)]);
+  // A failed model load is almost always the network or a page left open across an update.
+  const detecting = loadPoseDetector().catch((error: unknown) => {
+    throw new TrackingError(canRunTracking() ? 'load' : 'unsupported', { cause: error });
+  });
+  const [detector, reader] = await Promise.all([detecting, FrameReader.open(url, info)]);
 
   try {
     const total = Math.max(1, Math.floor(info.durationS * SAMPLE_FPS));
@@ -42,6 +47,8 @@ export const analyzeVideo = async ({
       signal.throwIfAborted();
       const t = index / SAMPLE_FPS;
       await reader.seek(t);
+      // A new clip may have started while this one waited on the seek.
+      signal.throwIfAborted();
 
       const pose = detector.detect(reader.video, Math.round(t * 1000));
       let bar: TRawBar | null = null;

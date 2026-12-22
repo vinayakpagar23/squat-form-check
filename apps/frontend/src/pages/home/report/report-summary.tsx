@@ -2,33 +2,45 @@ import type { TAssessmentResponse, TVerdict } from '@sfc/shared';
 import { VERDICTS } from '@sfc/shared';
 import type { ReactElement } from 'react';
 
+import { PrintIcon } from '@/lib/ui/icons';
+import { stagger } from '@/lib/ui/motion';
+import { BUTTON } from '@/lib/ui/styles';
+
 import { FLAG_TEXT, VERDICT_LABEL, VERDICT_STYLE } from './format';
 
-type TProps = { result: TAssessmentResponse };
+type TProps = { result: TAssessmentResponse; onPrint: () => void };
 
-export const ReportSummary = ({ result }: TProps): ReactElement => {
+export const ReportSummary = ({ result, onPrint }: TProps): ReactElement => {
   const { assessment, feedback } = result;
   const count = (verdict: TVerdict): number =>
     assessment.findings.filter((finding) => finding.verdict === verdict).length;
 
   return (
     <section aria-labelledby="summary-title" className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="summary-title" className="text-2xl font-semibold text-slate-900">
-          Your squat report
-        </h2>
-        <p className="text-sm text-slate-500">
-          {assessment.reps.length} {assessment.reps.length === 1 ? 'rep' : 'reps'} found
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 id="summary-title" className="text-3xl font-bold tracking-tight text-ink">
+            Your squat report
+          </h1>
+          <p className="mt-1 text-sm text-faint">
+            {assessment.reps.length} {assessment.reps.length === 1 ? 'rep' : 'reps'} found ·{' '}
+            {assessment.findings.length} checks
+          </p>
+        </div>
+        <button type="button" onClick={onPrint} className={`${BUTTON.secondarySmall} print:hidden`}>
+          <PrintIcon />
+          Save as PDF
+        </button>
       </div>
 
-      <p className="text-lg leading-relaxed text-slate-800">{feedback.summary}</p>
+      <p className="text-lg leading-relaxed text-ink-2">{feedback.summary}</p>
 
       <ul className="flex flex-wrap gap-2" aria-label="Results across all reps">
-        {VERDICTS.map((verdict) => (
+        {VERDICTS.map((verdict, index) => (
           <li
             key={verdict}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${VERDICT_STYLE[verdict]}`}
+            className={`animate-enter rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${VERDICT_STYLE[verdict]}`}
+            style={stagger(index + 2)}
           >
             {count(verdict)} × {VERDICT_LABEL[verdict].toLowerCase()}
           </li>
@@ -36,7 +48,7 @@ export const ReportSummary = ({ result }: TProps): ReactElement => {
       </ul>
 
       {assessment.flags.length > 0 ? (
-        <div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="rounded-lg bg-warn p-4 text-sm text-warn-ink">
           <p className="font-medium">This video limits what can be judged:</p>
           <ul className="mt-1 list-disc pl-5">
             {assessment.flags.map((flag) => (

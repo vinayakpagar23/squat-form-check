@@ -2,6 +2,8 @@ import type { TFinding, TFindingFeedback, TRep } from '@sfc/shared';
 import type { TRule } from '@sfc/squat-skill/public';
 import type { ReactElement } from 'react';
 
+import { BUTTON } from '@/lib/ui/styles';
+
 import { FindingCard } from './finding-card';
 import { formatTime, VERDICT_ORDER } from './format';
 
@@ -36,16 +38,12 @@ export const RepSection = ({
   return (
     <section aria-labelledby={`rep-${rep.rep}`} className="flex flex-col gap-3">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id={`rep-${rep.rep}`} className="text-lg font-semibold text-slate-900">
+        <h3 id={`rep-${rep.rep}`} className="text-lg font-semibold text-ink">
           Rep {rep.rep}
         </h3>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-faint">
           {formatTime(rep.start.t)}–{formatTime(rep.end.t)} ·{' '}
-          <button
-            type="button"
-            onClick={() => onSeek(rep.bottom.t)}
-            className="text-sky-700 underline underline-offset-2"
-          >
+          <button type="button" onClick={() => onSeek(rep.bottom.t)} className={BUTTON.link}>
             bottom at {formatTime(rep.bottom.t)}
           </button>
         </p>
@@ -53,8 +51,8 @@ export const RepSection = ({
       {toWorkOn.map(card)}
       {met.length > 0 ? (
         // Passing checks are folded away so the things to work on come first.
-        <details className="rounded-xl border border-emerald-200 bg-emerald-50/50">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-emerald-900">
+        <details className="rounded-xl border border-ok-line bg-ok/50">
+          <summary className="rounded-xl px-4 py-3 text-sm font-medium text-ok-ink transition-colors hover:bg-ok/60">
             {met.length} {met.length === 1 ? 'check' : 'checks'} met the standard
           </summary>
           <div className="flex flex-col gap-3 p-3 pt-0">{met.map(card)}</div>

@@ -46,6 +46,18 @@ const createLandmarker = async (): Promise<PoseLandmarker> => {
 };
 
 let landmarker: Promise<PoseLandmarker> | undefined;
+// VIDEO mode rejects any frame time at or before the last one it saw, for as long as the model
+// lives. The model is shared by every clip on the page, so the clock has to be shared too.
+let lastTimestamp = 0;
+
+const discardModel = (model: PoseLandmarker): void => {
+  landmarker = undefined;
+  try {
+    model.close();
+  } catch {
+    // Already broken; it is being thrown away either way.
+  }
+};
 
 // The model takes a few seconds to load, so it is loaded once and reused for every clip.
 export const loadPoseDetector = async (): Promise<TPoseDetector> => {
@@ -54,9 +66,6 @@ export const loadPoseDetector = async (): Promise<TPoseDetector> => {
     throw error;
   });
   const model = await landmarker;
-
-  // VIDEO mode needs timestamps that only ever increase, across clips as well.
-  let lastTimestamp = 0;
   let clipStart = 0;
 
   return {
@@ -64,9 +73,16 @@ export const loadPoseDetector = async (): Promise<TPoseDetector> => {
       clipStart = lastTimestamp + 1_000;
     },
     detect: (video, clipTimeMs) => {
-      lastTimestamp = clipStart + clipTimeMs;
-      const [landmarks] = model.detectForVideo(video, lastTimestamp).landmarks;
-      return landmarks ? toRawPose(landmarks) : null;
+      // Never step back, even if a cancelled clip briefly overlaps the next one.
+      lastTimestamp = Math.max(clipStart + clipTimeMs, lastTimestamp + 1);
+      try {
+        const [landmarks] = model.detectForVideo(video, lastTimestamp).landmarks;
+        return landmarks ? toRawPose(landmarks) : null;
+      } catch (error) {
+        // After an error the graph stays broken, so the next attempt needs a fresh model.
+        discardModel(model);
+        throw error;
+      }
     },
   };
 };

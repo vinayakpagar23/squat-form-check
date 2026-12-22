@@ -7,7 +7,10 @@ import { postAssessment } from '@/service/api/assessments.api';
 import type { TAnalysisProgress } from '@/vision/analyze-video';
 import { probeVideo } from '@/vision/intake/probe-video';
 import { VideoCheckError } from '@/vision/intake/video-check-error';
+import { TrackingError } from '@/vision/tracking-error';
 import type { TNormalizedPoint, TVideoInfo } from '@/vision/types';
+
+import { describeTrackingFailure, type TTrackingFailure } from './tracking-failure';
 
 export type TClip = { file: File; url: string; info: TVideoInfo };
 
@@ -16,17 +19,25 @@ export type TAnalysisState =
   | { step: 'checking' }
   | { step: 'tap'; clip: TClip }
   | { step: 'tracking'; clip: TClip; progress: TAnalysisProgress }
+  | {
+      step: 'track_failed';
+      clip: TClip;
+      barSeed: TNormalizedPoint | null;
+      failure: TTrackingFailure;
+    }
   | { step: 'assessing'; clip: TClip; track: TTrack }
   | { step: 'report'; clip: TClip; track: TTrack; result: TAssessmentResponse }
   | { step: 'assess_failed'; clip: TClip; track: TTrack; error: string };
 
-const TRACKING_FAILED =
-  'Tracking failed in this browser. Try again, or use a recent Chrome, Edge or Safari on a computer.';
+export type TStep = TAnalysisState['step'];
 
-const trackingMessage = (error: unknown): string => {
+const UNREADABLE_VIDEO =
+  'This video could not be opened in this browser. Try another file, such as an MP4 straight from your phone.';
+
+const pickMessage = (error: unknown): string => {
   if (error instanceof VideoCheckError) return error.message;
-  logger.error('Video analysis failed', error);
-  return TRACKING_FAILED;
+  logger.error('Video check failed', error);
+  return UNREADABLE_VIDEO;
 };
 
 const assessmentMessage = (error: unknown): string => {
@@ -39,6 +50,7 @@ type TAnalysis = {
   state: TAnalysisState;
   pick: (file: File) => Promise<void>;
   track: (clip: TClip, barSeed: TNormalizedPoint | null) => Promise<void>;
+  retryTracking: () => Promise<void>;
   retryAssessment: () => Promise<void>;
   reset: () => void;
 };
@@ -68,7 +80,7 @@ export const useAnalysis = (): TAnalysis => {
         setState({ step: 'tap', clip: { file, url, info } });
       } catch (error) {
         release();
-        setState({ step: 'pick', error: trackingMessage(error) });
+        setState({ step: 'pick', error: pickMessage(error) });
       }
     },
     [release],
@@ -96,8 +108,11 @@ export const useAnalysis = (): TAnalysis => {
 
       let tracked: TTrack;
       try {
-        // MediaPipe is large, so it only loads once someone actually analyses a video.
-        const { analyzeVideo } = await import('@/vision/analyze-video');
+        // MediaPipe is large, so it only loads once someone actually analyses a video. A page
+        // left open across a deploy asks for files that no longer exist; that is a load problem.
+        const { analyzeVideo } = await import('@/vision/analyze-video').catch((error: unknown) => {
+          throw new TrackingError('load', { cause: error });
+        });
         tracked = await analyzeVideo({
           url: clip.url,
           info: clip.info,
@@ -106,13 +121,30 @@ export const useAnalysis = (): TAnalysis => {
           signal: controller.signal,
         });
       } catch (error) {
-        if (!controller.signal.aborted) setState({ step: 'pick', error: trackingMessage(error) });
+        if (controller.signal.aborted) return;
+        // A problem with the video itself means picking another one; anything else keeps the
+        // clip and the tap so it can be retried.
+        if (error instanceof VideoCheckError) {
+          setState({ step: 'pick', error: error.message });
+        } else {
+          setState({
+            step: 'track_failed',
+            clip,
+            barSeed,
+            failure: describeTrackingFailure(error),
+          });
+        }
         return;
       }
       if (!controller.signal.aborted) await assessTrack(clip, tracked, controller.signal);
     },
     [assessTrack],
   );
+
+  const retryTracking = useCallback(async () => {
+    if (state.step !== 'track_failed') return;
+    await track(state.clip, state.barSeed);
+  }, [track, state]);
 
   // Tracking is the slow part, so a failed assessment is retried without tracking again.
   const retryAssessment = useCallback(async () => {
@@ -127,5 +159,5 @@ export const useAnalysis = (): TAnalysis => {
     setState({ step: 'pick' });
   }, [release]);
 
-  return { state, pick, track, retryAssessment, reset };
+  return { state, pick, track, retryTracking, retryAssessment, reset };
 };

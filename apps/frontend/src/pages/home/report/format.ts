@@ -14,9 +14,9 @@ export const VERDICT_SHORT: Record<TVerdict, string> = {
 };
 
 export const VERDICT_STYLE: Record<TVerdict, string> = {
-  meets: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
-  does_not_meet: 'bg-rose-50 text-rose-800 ring-rose-200',
-  cannot_assess: 'bg-slate-100 text-slate-700 ring-slate-300',
+  meets: 'bg-ok text-ok-ink ring-ok-line',
+  does_not_meet: 'bg-bad text-bad-ink ring-bad-line',
+  cannot_assess: 'bg-sunken text-ink-2 ring-line-strong',
 };
 
 // Worst first, so what needs work is read before what went well.

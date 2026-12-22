@@ -52,7 +52,11 @@ describe('ReportView', () => {
     expect(depth).not.toBeNull();
     const card = within(depth as HTMLElement);
     expect(card.getByText('Does not meet standard')).toBeInTheDocument();
-    expect(card.getByRole('button', { name: /0:01\.5 · frame 22/ })).toBeInTheDocument();
+    expect(card.getByRole('button', { name: /Show at 0:01\.5 \(frame 22\)/ })).toBeInTheDocument();
+    expect(
+      card.getByText(/Your hip stopped \d+% of a thigh length above your knee/),
+    ).toBeInTheDocument();
+    expect(card.getByRole('img', { name: /Standard:/ })).toBeInTheDocument();
     const measured = assessment.findings.find(
       (finding) => finding.rep === 1 && finding.ruleId === 'depth.hip-below-knee',
     )?.measurement;
@@ -68,6 +72,18 @@ describe('ReportView', () => {
       card.getByText(/Reference p\. 2, 15, 33, 35 \(PDF p\. 5, 18, 36, 38\)/),
     ).toBeInTheDocument();
     expect(card.getByText('Explanation for depth.hip-below-knee on rep 1.')).toBeInTheDocument();
+  });
+
+  it('says what to work on once per rule, with links to each rep', () => {
+    show();
+    const workOn = screen.getByRole('region', { name: 'What to work on' });
+    const depth = within(workOn)
+      .getByRole('heading', { name: /Full depth/ })
+      .closest('li');
+
+    expect(within(depth as HTMLElement).getByText('Missed on 2 of 2 reps')).toBeInTheDocument();
+    fireEvent.click(within(depth as HTMLElement).getByRole('button', { name: /Rep 2/ }));
+    expect(document.activeElement?.id).toBe('finding-2-depth-hip-below-knee');
   });
 
   it('opens the matching finding from the rule grid', () => {
