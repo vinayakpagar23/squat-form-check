@@ -27,6 +27,8 @@
     "pretest": "npm run skill:build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "preevaluate": "npm run skill:build",
+    "evaluate": "npm run evaluate -w @sfc/squat-engine",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {

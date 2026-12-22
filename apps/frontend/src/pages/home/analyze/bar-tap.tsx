@@ -25,10 +25,11 @@ export const BarTap = ({ url, info, onConfirm, onCancel }: TProps): ReactElement
   return (
     <section className="flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-semibold text-slate-900">Tap the centre of the plate</h2>
+        <h2 className="text-xl font-semibold text-slate-900">Tap the end of the bar</h2>
         <p className="mt-1 text-sm text-slate-600">
-          This lets us follow the bar. If the plate is hidden, skip it and the bar path will be
-          marked as not tracked.
+          Tap the bar end in the middle of the plate, as exactly as you can: the bar is followed
+          from that spot, so a tap off to the side shifts the bar-over-midfoot result. If the plate
+          is hidden, skip this and the bar checks will be marked as not assessed.
         </p>
       </div>
 

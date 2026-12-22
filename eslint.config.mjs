@@ -221,7 +221,7 @@ export default defineConfig(
     name: 'project/isomorphic-packages',
     files: [
       'packages/shared/**/*.ts',
-      'packages/squat-engine/**/*.ts',
+      'packages/squat-engine/src/**/*.ts',
       'packages/squat-skill/src/**/*.ts',
     ],
     ignores: TEST_FILES,

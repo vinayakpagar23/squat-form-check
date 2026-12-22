@@ -6,3 +6,5 @@ apps/frontend/public/mediapipe
 notes
 packages/squat-skill/RULES.md
 packages/squat-skill/generated
+docs/evidence/tracks
+docs/evidence/results.md
