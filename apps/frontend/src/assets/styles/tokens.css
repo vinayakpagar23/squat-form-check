@@ -1,0 +1,103 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Components use these names, never raw greys, so dark mode is defined once below. */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-track: var(--track);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-line: var(--ok-line);
+  --color-ok-zone: var(--ok-zone);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-line: var(--bad-line);
+  --color-warn: var(--warn);
+  --color-warn-strong: var(--warn-strong);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-zone: var(--warn-zone);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: var(--color-slate-50);
+  --surface: var(--color-white);
+  --sunken: var(--color-slate-100);
+  --track: var(--color-slate-200);
+  --line: var(--color-slate-200);
+  --line-soft: var(--color-slate-100);
+  --line-strong: var(--color-slate-300);
+  --ink: var(--color-slate-900);
+  --ink-2: var(--color-slate-700);
+  --muted: var(--color-slate-600);
+  --faint: var(--color-slate-500);
+  --accent: var(--color-sky-700);
+  --accent-strong: var(--color-sky-900);
+  --accent-soft: var(--color-sky-300);
+  --info: var(--color-sky-50);
+  --info-ink: var(--color-sky-950);
+  --ok: var(--color-emerald-50);
+  --ok-ink: var(--color-emerald-800);
+  --ok-line: var(--color-emerald-200);
+  --ok-zone: var(--color-emerald-200);
+  --bad: var(--color-rose-50);
+  --bad-ink: var(--color-rose-800);
+  --bad-line: var(--color-rose-200);
+  --warn: var(--color-amber-50);
+  --warn-strong: var(--color-amber-100);
+  --warn-ink: var(--color-amber-900);
+  --warn-zone: var(--color-amber-200);
+  --glow: color-mix(in oklab, var(--color-sky-300) 45%, transparent);
+  --glow-2: color-mix(in oklab, var(--color-indigo-200) 35%, transparent);
+}
+
+/* Screen only: a printed report always comes out light. */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --canvas: var(--color-slate-950);
+    --surface: var(--color-slate-900);
+    --sunken: color-mix(in oklab, var(--color-slate-800) 70%, var(--color-slate-900));
+    --track: var(--color-slate-700);
+    --line: var(--color-slate-800);
+    --line-soft: var(--color-slate-800);
+    --line-strong: var(--color-slate-600);
+    --ink: var(--color-slate-50);
+    --ink-2: var(--color-slate-300);
+    --muted: var(--color-slate-400);
+    --faint: var(--color-slate-400);
+    --accent: var(--color-sky-400);
+    --accent-strong: var(--color-sky-300);
+    --accent-soft: var(--color-sky-700);
+    --info: color-mix(in oklab, var(--color-sky-950) 60%, var(--color-slate-900));
+    --info-ink: var(--color-sky-100);
+    --ok: color-mix(in oklab, var(--color-emerald-950) 55%, var(--color-slate-900));
+    --ok-ink: var(--color-emerald-300);
+    --ok-line: var(--color-emerald-900);
+    --ok-zone: var(--color-emerald-800);
+    --bad: color-mix(in oklab, var(--color-rose-950) 55%, var(--color-slate-900));
+    --bad-ink: var(--color-rose-300);
+    --bad-line: var(--color-rose-900);
+    --warn: color-mix(in oklab, var(--color-amber-950) 55%, var(--color-slate-900));
+    --warn-strong: var(--color-amber-900);
+    --warn-ink: var(--color-amber-200);
+    --warn-zone: var(--color-amber-800);
+    --glow: color-mix(in oklab, var(--color-sky-500) 22%, transparent);
+    --glow-2: color-mix(in oklab, var(--color-indigo-500) 14%, transparent);
+  }
+}

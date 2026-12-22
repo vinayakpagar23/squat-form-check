@@ -1,9 +1,5 @@
 @import 'tailwindcss';
-
-@theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-
-html {
-  color-scheme: light;
-}
+@import './tokens.css';
+@import './base.css';
+@import './motion.css';
+@import './print.css';

@@ -1,6 +1,10 @@
 import type { TAssessmentResponse, TFinding, TTrack } from '@sfc/shared';
 import { type ReactElement, useRef } from 'react';
 
+import { PrintIcon } from '@/lib/ui/icons';
+import { flash, scrollBehavior, stagger, useReveal } from '@/lib/ui/motion';
+import { useOpenFoldoutsForPrint } from '@/lib/ui/print';
+import { BUTTON } from '@/lib/ui/styles';
 import type { TVideoInfo } from '@/vision/types';
 
 import { AnnotatedVideo } from './annotated-video';
@@ -10,6 +14,7 @@ import { NotJudged } from './not-judged';
 import { RepSection } from './rep-section';
 import { ReportSummary } from './report-summary';
 import { RuleGrid } from './rule-grid';
+import { WorkOn } from './work-on';
 
 type TProps = {
   url: string;
@@ -28,28 +33,53 @@ export const ReportView = ({ url, info, track, result, onReset }: TProps): React
   const feedbackFor = (finding: TFinding) => written.get(`${finding.ruleId}#${finding.rep}`);
   const ruleFor = (finding: TFinding) => rules.get(finding.ruleId);
 
+  useOpenFoldoutsForPrint();
+  useReveal();
+
   const seek = (seconds: number): void => {
     const video = videoRef.current;
     if (!video) return;
     video.pause();
     video.currentTime = seconds;
-    video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // The video is pinned on screen in most layouts; only scroll when it is out of view.
+    const box = video.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) {
+      video.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+    }
   };
 
   const showFinding = (finding: TFinding): void => {
     const card = document.getElementById(findingAnchor(finding));
-    card?.closest('details')?.setAttribute('open', '');
-    card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    card?.focus({ preventScroll: true });
+    if (!card) return;
+    card.closest('details')?.setAttribute('open', '');
+    card.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    card.focus({ preventScroll: true });
+    flash(card);
     if (finding.at) seek(finding.at.t);
   };
 
   return (
     <div className="flex flex-col gap-10">
-      <ReportSummary result={result} />
+      {/* The top of the report builds up in reading order; the rest reveals as it scrolls in. */}
+      <div className="animate-enter" style={stagger(0)}>
+        <ReportSummary result={result} onPrint={() => window.print()} />
+      </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="lg:sticky lg:top-6 lg:self-start">
+      <div className="animate-enter" style={stagger(2)}>
+        <WorkOn
+          skill={skill}
+          reps={assessment.reps}
+          findings={assessment.findings}
+          feedbackFor={feedbackFor}
+          onShow={showFinding}
+        />
+      </div>
+
+      <div
+        className="grid animate-enter gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] print:block"
+        style={stagger(4)}
+      >
+        <div className="sticky top-[3.625rem] z-20 -mx-5 bg-canvas/95 px-5 py-2 backdrop-blur lg:top-20 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0 lg:backdrop-blur-none print:hidden">
           <AnnotatedVideo
             ref={videoRef}
             url={url}
@@ -68,7 +98,7 @@ export const ReportView = ({ url, info, track, result, onReset }: TProps): React
               onShow={showFinding}
             />
           ) : (
-            <p className="rounded-lg bg-amber-50 p-4 text-amber-900">
+            <p className="rounded-lg bg-warn p-4 text-warn-ink">
               No complete squat reps were found, so nothing could be judged. Check the filming tips
               and try another video.
             </p>
@@ -86,16 +116,22 @@ export const ReportView = ({ url, info, track, result, onReset }: TProps): React
         </div>
       </div>
 
-      <NotJudged skill={skill} />
-      <HowMade result={result} barTapped={track.barSeed === 'tap'} />
+      <div data-reveal>
+        <NotJudged skill={skill} />
+      </div>
+      <div data-reveal>
+        <HowMade result={result} barTapped={track.barSeed === 'tap'} />
+      </div>
 
-      <button
-        type="button"
-        onClick={onReset}
-        className="self-center rounded-lg bg-sky-700 px-5 py-2.5 font-medium text-white"
-      >
-        Analyse another video
-      </button>
+      <div className="flex flex-wrap justify-center gap-3 print:hidden">
+        <button type="button" onClick={onReset} className={BUTTON.primary}>
+          Analyse another video
+        </button>
+        <button type="button" onClick={() => window.print()} className={BUTTON.secondary}>
+          <PrintIcon />
+          Save report as PDF
+        </button>
+      </div>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import { type TGrayImage, toGray, trackingSize } from '../bar/gray-image';
 import { VideoCheckError } from '../intake/video-check-error';
+import { TrackingError } from '../tracking-error';
 import type { TVideoInfo } from '../types';
 
 const SEEK_TIMEOUT_MS = 5_000;
@@ -33,7 +34,7 @@ export class FrameReader {
     canvas.width = this.size.width;
     canvas.height = this.size.height;
     const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('Canvas 2D is not available');
+    if (!context) throw new TrackingError('unsupported');
     this.context = context;
   }
 

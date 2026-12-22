@@ -1,0 +1,85 @@
+/* All movement lives here, and all of it is switched off for reduced motion. */
+@theme {
+  --animate-enter: enter 380ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  --animate-flash: flash 1.4s ease-out;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Marks the finding you jumped to, then fades. */
+@keyframes flash {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-sky-500);
+    background-color: var(--info);
+  }
+  25% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-sky-500) 70%, transparent);
+    background-color: var(--info);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* A staggered block's delay is for the block itself, not everything nested inside it. */
+.animate-enter > * {
+  --d: 0ms;
+}
+
+/* Gauge marker glides from the left end to the measured value once it is on screen. */
+.gauge-marker {
+  transition: left 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+}
+
+/* Screen only, so a printout always shows everything in its final place, and skipped entirely
+   for anyone who has asked for less motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 500ms ease-out var(--d, 0ms),
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+  }
+
+  .reveal-ready [data-reveal]:not([data-seen]) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal-ready [data-reveal]:not([data-seen]) .gauge-marker {
+    left: 0 !important;
+  }
+}
+
+/* Smooth open and close for fold-outs where the browser supports it; elsewhere they just snap. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 200ms ease,
+      content-visibility 200ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

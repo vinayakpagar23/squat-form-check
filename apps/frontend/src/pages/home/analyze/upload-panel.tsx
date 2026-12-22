@@ -1,6 +1,8 @@
 import { VIDEO_LIMITS } from '@sfc/shared';
 import { type ChangeEvent, type DragEvent, type ReactElement, useId, useState } from 'react';
 
+import { BUTTON } from '@/lib/ui/styles';
+
 const TIPS = [
   'Film from the side, level with the hips, about 3–4 m away.',
   'Keep the whole body, the bar and the plates in frame for every rep.',
@@ -37,8 +39,8 @@ export const UploadPanel = ({ busy, error, onPick }: TProps): ReactElement => {
   };
 
   return (
-    <section className="flex flex-col gap-5" aria-labelledby={`${inputId}-title`}>
-      <h2 id={`${inputId}-title`} className="text-xl font-semibold text-slate-900">
+    <section className="flex max-w-3xl flex-col gap-5" aria-labelledby={`${inputId}-title`}>
+      <h2 id={`${inputId}-title`} className="text-xl font-semibold text-ink">
         Upload your squat video
       </h2>
 
@@ -50,14 +52,21 @@ export const UploadPanel = ({ busy, error, onPick }: TProps): ReactElement => {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed p-10 text-center transition ${
-          dragging ? 'border-sky-500 bg-sky-50' : 'border-slate-300 bg-white hover:border-sky-400'
+        className={`group flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-8 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky-600 sm:p-10 ${
+          dragging
+            ? 'border-sky-500 bg-info'
+            : 'border-line-strong bg-surface hover:border-sky-400 hover:bg-info/40'
         } ${busy ? 'pointer-events-none opacity-60' : ''}`}
       >
-        <span className="font-medium text-slate-900">
-          {busy ? 'Checking the video…' : 'Choose a video or drop it here'}
-        </span>
-        <span className="text-sm text-slate-500">
+        {busy ? (
+          <span className="font-medium text-ink">Checking the video…</span>
+        ) : (
+          <>
+            <span className={`${BUTTON.primary} group-hover:bg-sky-800`}>Choose a video</span>
+            <span className="text-sm text-muted">or drop it here</span>
+          </>
+        )}
+        <span className="text-sm text-faint">
           MP4, MOV or WebM · {VIDEO_LIMITS.minDurationS}–{VIDEO_LIMITS.maxDurationS} seconds · up to{' '}
           {VIDEO_LIMITS.maxBytes / (1024 * 1024)} MB · at least {VIDEO_LIMITS.minShortSidePx}p
         </span>
@@ -72,19 +81,19 @@ export const UploadPanel = ({ busy, error, onPick }: TProps): ReactElement => {
       </label>
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">
+        <p role="alert" className="rounded-lg bg-bad p-4 text-sm text-bad-ink">
           {error}
         </p>
       ) : null}
 
-      <div className="rounded-xl bg-slate-100 p-5">
-        <h3 className="font-medium text-slate-900">For the best result</h3>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
+      <div className="rounded-xl bg-sunken p-5">
+        <h3 className="font-medium text-ink">For the best result</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-ink-2">
           {TIPS.map((tip) => (
             <li key={tip}>{tip}</li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-faint">
           Your video never leaves this device. Tracking runs in your browser; only the joint
           positions are sent for assessment.
         </p>

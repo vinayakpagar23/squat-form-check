@@ -1,0 +1,19 @@
+@media print {
+  * {
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  body {
+    background: white;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}

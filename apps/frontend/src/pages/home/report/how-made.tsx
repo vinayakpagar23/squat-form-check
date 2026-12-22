@@ -9,9 +9,9 @@ export const HowMade = ({ result, barTapped }: TProps): ReactElement => {
   return (
     <section
       aria-labelledby="how-title"
-      className="flex flex-col gap-2 rounded-xl bg-slate-100 p-5 text-sm text-slate-700"
+      className="flex flex-col gap-2 rounded-xl bg-sunken p-5 text-sm text-ink-2"
     >
-      <h3 id="how-title" className="font-semibold text-slate-900">
+      <h3 id="how-title" className="font-semibold text-ink">
         How this report was made
       </h3>
       <ul className="list-disc space-y-1 pl-5">

@@ -3,13 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Check your barbell squat from a side-view video." />
-    <meta name="theme-color" content="#0f172a" />
+    <title>Squat Form Check: rep-by-rep feedback on your squat</title>
+    <meta
+      name="description"
+      content="Upload a side-view video of your barbell squat. Every rep is tracked in your browser and checked against a coaching reference, with the evidence marked on your own video."
+    />
+    <link rel="canonical" href="%SITE_URL%/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Squat Form Check" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Squat Form Check: rep-by-rep feedback on your squat" />
+    <meta
+      property="og:description"
+      content="Upload a side-view squat video. Every rep is tracked and checked against a coaching reference, with the evidence on your own video."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Squat Form Check: a squat skeleton with its bar path, next to a grid of passed and missed checks."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Squat Form Check</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Blocking on purpose: picks light or dark before anything is drawn. -->
+    <script src="/theme.js"></script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      Squat Form Check tracks your squat in the browser, so it needs JavaScript turned on.
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

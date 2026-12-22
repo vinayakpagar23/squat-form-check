@@ -1,0 +1,31 @@
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  /* Tailwind 4 leaves buttons with the arrow cursor; anything clickable should say so. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Still light behind the landing heading; it fades out before the content below. */
+.hero-glow {
+  background:
+    radial-gradient(50% 60% at 20% 0%, var(--glow), transparent 70%),
+    radial-gradient(40% 50% at 75% 5%, var(--glow-2), transparent 70%);
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
