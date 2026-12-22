@@ -1,0 +1,19 @@
+{
+  "name": "@sfc/squat-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sfc/shared": "*",
+    "@sfc/squat-skill": "*"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
