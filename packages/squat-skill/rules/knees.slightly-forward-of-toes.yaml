@@ -1,0 +1,30 @@
+id: knees.slightly-forward-of-toes
+title: Knees just in front of the toes
+criterion: At the bottom, the knees are a little in front of the toes, not behind them and not far past them.
+source:
+  refPages: [17, 22]
+  section: Squat Depth – Safety and Importance; Learning to Squat; Figure 2-13
+  quote: your knees are just a little in front of your toes
+sideView:
+  status: partial
+  reason: Knee and toe are visible from the side, but toe tracking is noisy, especially when plates hide the feet.
+check:
+  metric: knee_toe_offset
+  phase: bottom
+  params:
+    minForward:
+      value: 0
+      unit: foot_length
+      from: document
+      note: The document puts the knees in front of the toes.
+    maxForward:
+      value: 0.25
+      unit: foot_length
+      from: app
+      note: The document says "just a little" with no number.
+feedback:
+  meets: Your knees were just in front of your toes at the bottom.
+  doesNotMeet: Your knees were not where the document puts them at the bottom.
+  cue: >-
+    Knees far forward shift the work to the quads. The document wants the hips back so they do most of
+    the work.

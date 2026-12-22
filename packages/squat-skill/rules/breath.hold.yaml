@@ -1,0 +1,11 @@
+id: breath.hold
+title: Big breath held
+criterion: A big breath is taken and held for each rep.
+source:
+  refPages: [32]
+  section: Adding the bar
+  quote: take a big breath and hold it
+sideView:
+  status: not_assessable
+  reason: Breathing isn't visible on video.
+howToCheck: Take the breath at the top before each rep and hold it until you're back up.

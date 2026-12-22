@@ -1,0 +1,11 @@
+id: setup.rack-height
+title: Rack at mid-sternum height
+criterion: The bar in the rack is at about mid-sternum height.
+source:
+  refPages: [26, 27, 35]
+  section: Adding the bar
+  quote: Set the rack height so that the bar in the rack is at about the level of your mid-sternum
+sideView:
+  status: not_assessable
+  reason: Rack setup happens before the set and is outside the rep analysis.
+howToCheck: Stand next to the rack and check the hooks line up with the middle of your chest.

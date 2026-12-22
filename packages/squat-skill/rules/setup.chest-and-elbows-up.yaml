@@ -1,0 +1,11 @@
+id: setup.chest-and-elbows-up
+title: Chest and elbows up
+criterion: Elbows and chest are lifted together to trap the bar tightly on the back.
+source:
+  refPages: [29, 31]
+  section: Adding the bar; Figure 2-20
+  quote: secure it in place by lifting your elbows and chest at the same time
+sideView:
+  status: not_assessable
+  reason: Elbow height is partly visible, but how tightly the bar is held can't be seen on video.
+howToCheck: Before unracking, lift your elbows and chest and feel the bar lock onto your back.

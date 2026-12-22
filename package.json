@@ -10,14 +10,21 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev -w @sfc/backend\" \"npm run dev -w @sfc/frontend\"",
+    "skill:build": "npm run build -w @sfc/squat-skill",
+    "predev": "npm run skill:build",
+    "dev": "concurrently -n skill,backend,frontend -c yellow,blue,magenta \"npm run watch -w @sfc/squat-skill\" \"npm run dev -w @sfc/backend\" \"npm run dev -w @sfc/frontend\"",
+    "prebuild": "npm run skill:build",
     "build": "npm run build --workspaces --if-present",
+    "prebuild:vercel": "npm run skill:build",
     "build:vercel": "npm run build -w @sfc/frontend && npm run build -w @sfc/backend",
+    "prelint": "npm run skill:build",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "pretype-check": "npm run skill:build",
     "type-check": "npm run type-check --workspaces --if-present",
+    "pretest": "npm run skill:build",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "simple-git-hooks"

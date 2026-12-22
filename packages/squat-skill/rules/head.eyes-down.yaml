@@ -1,0 +1,11 @@
+id: head.eyes-down
+title: Eyes on the floor
+criterion: Chin slightly down, eyes fixed on a point on the floor 4 to 5 feet ahead.
+source:
+  refPages: [23, 24, 26, 32, 35]
+  section: Generating hip drive; Figure 2-15; Figure 2-16
+  quote: look at a point on the floor 4 or 5 feet in front of you
+sideView:
+  status: not_assessable
+  reason: Head position is visible, but where the eyes look is not, and the rule is about gaze.
+howToCheck: Pick a spot on the floor 4 to 5 feet ahead before each set and keep looking at it.

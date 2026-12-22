@@ -1,0 +1,32 @@
+id: back-angle.bottom
+title: Back angle at the bottom
+criterion: At the bottom, the back is inclined at roughly 45 degrees, clearly not vertical.
+source:
+  refPages: [22, 32, 33, 35]
+  section: Learning to Squat; Figure 2-13; Figure 2-22
+  quote: your back is inclined at about a 45-degree angle, not at all vertical
+sideView:
+  status: assessable
+  reason: The line from shoulder to hip is visible from the side and gives the angle of the torso to the floor.
+check:
+  metric: back_angle
+  phase: bottom
+  params:
+    target:
+      value: 45
+      unit: deg
+      from: document
+      note: >-
+        The document says "about" 45 degrees. The right angle is the one that puts the bar over midfoot,
+        which varies with build, so the bar-over-midfoot rule carries more weight.
+    tolerance:
+      value: 15
+      unit: deg
+      from: app
+      note: How far from 45 degrees still counts as "about".
+feedback:
+  meets: Your back angle at the bottom was in the range the document describes.
+  doesNotMeet: Your back angle at the bottom was outside the range the document describes.
+  cue: >-
+    Too vertical usually means not sitting back and leaning forward enough. Too horizontal usually means
+    the chest dropped. The document says most people picture a vertical torso, and that picture is wrong.

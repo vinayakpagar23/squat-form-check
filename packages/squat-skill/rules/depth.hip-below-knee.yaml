@@ -1,0 +1,28 @@
+id: depth.hip-below-knee
+title: Full depth
+criterion: At the bottom of the rep, the hip crease drops below the level of the top of the kneecap.
+source:
+  refPages: [2, 15, 33, 35]
+  section: Squat Depth – Safety and Importance; Figure 2-1
+  quote: Correctly is deep, with hips dropping below level with the top of the patellas
+sideView:
+  status: assessable
+  reason: Hip and knee sit in the same side-on plane as the camera, so their heights can be compared directly.
+check:
+  metric: hip_below_knee
+  phase: bottom
+  params:
+    patellaTopOffset:
+      value: 0.1
+      unit: thigh_length
+      from: app
+      note: >-
+        The pose model marks the centre of the knee joint, not the top of the kneecap. The top of the
+        kneecap is placed this far above the knee centre. A hip between the two lines is reported as
+        cannot assess rather than guessed.
+feedback:
+  meets: Your hip crease went below the top of your knee. That is full depth by the document's standard.
+  doesNotMeet: Your hips stayed above the top of your knee, so this rep counts as a partial squat.
+  cue: >-
+    The document lists the usual causes of high squats: not looking down, not shoving the knees out,
+    a stance that is too narrow or too wide, or not committing to going deep.

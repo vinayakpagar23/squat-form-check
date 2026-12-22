@@ -1,0 +1,30 @@
+id: hip-drive.hips-lead
+title: Hips lead out of the bottom
+criterion: Leaving the bottom, the hips drive straight up and the chest does not rise first.
+source:
+  refPages: [22, 23, 35]
+  section: Generating hip drive; The Important Things You're Going to Do Wrong
+  quote: come up out of the bottom by driving your butt straight up in the air. Up, not forward.
+sideView:
+  status: partial
+  reason: >-
+    Shoulder and hip movement can be compared early in the ascent, but the signal is subtle and
+    sensitive to tracking noise.
+check:
+  metric: hip_drive
+  phase: ascent
+  params:
+    window:
+      value: 0.3
+      unit: ascent_fraction
+      from: app
+      note: The first part of the ascent where hip drive should dominate.
+    maxBackAngleRise:
+      value: 10
+      unit: deg
+      from: app
+      note: How much the back may become more upright in that window before it counts as the chest lifting first.
+feedback:
+  meets: Your hips led the way out of the bottom.
+  doesNotMeet: Your chest came up before your hips, which makes the back angle too vertical and costs you hip drive.
+  cue: Think of a chain hooked to your hips, pulling them straight up out of the bottom.

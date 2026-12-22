@@ -1,0 +1,11 @@
+id: stance.toe-angle
+title: Toes out about 30 degrees
+criterion: Toes point out at about 30 degrees.
+source:
+  refPages: [14, 19, 32]
+  section: Generating hip drive
+  quote: the toes pointed out at about 30 degrees
+sideView:
+  status: not_assessable
+  reason: Foot rotation happens in the floor plane, which a side camera sees edge-on.
+howToCheck: Look down at your feet before the set, or film from the front or above.

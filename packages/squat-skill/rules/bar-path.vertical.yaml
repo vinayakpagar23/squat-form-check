@@ -1,0 +1,25 @@
+id: bar-path.vertical
+title: Vertical bar path
+criterion: The bar moves in a straight vertical line on the way down and up.
+source:
+  refPages: [6, 7, 11]
+  section: Loaded Human Movement; Figure 2-3
+  quote: a straight vertical line is also the most efficient bar path
+sideView:
+  status: partial
+  reason: The side view shows forward and backward drift well, but the result is only as good as the bar tracking.
+check:
+  metric: bar_path_drift
+  phase: whole_rep
+  params:
+    maxDrift:
+      value: 0.15
+      unit: foot_length
+      from: app
+      note: The document says vertical is most efficient but gives no allowed drift.
+feedback:
+  meets: The bar travelled in a close to vertical line.
+  doesNotMeet: The bar wandered forward or back during the rep instead of moving straight up and down.
+  cue: >-
+    Only vertical movement is work against gravity, so horizontal travel is wasted effort. Keep the bar
+    over midfoot on the way down and drive the hips straight up.

@@ -1,0 +1,32 @@
+id: balance.bar-over-midfoot
+title: Bar over midfoot
+criterion: The bar stays vertically over the middle of the foot through the whole rep.
+source:
+  refPages: [8, 9, 11, 32]
+  section: Loaded Human Movement; Figure 2-5
+  quote: >-
+    “good technique” in barbell training is easily and understandably defined as the ability of the
+    lifter to keep the bar vertically aligned with the balance point
+sideView:
+  status: partial
+  reason: >-
+    Bar and foot are visible from the side, but the result depends on how well the bar end is tracked.
+    The document also says a light bar may sit slightly forward of midfoot, and the load can't be seen
+    on video.
+check:
+  metric: bar_midfoot_offset
+  phase: whole_rep
+  params:
+    maxOffset:
+      value: 0.15
+      unit: foot_length
+      from: app
+      note: >-
+        The document gives no number, only that heavier weights must be balanced more precisely
+        (reference page 8). Midfoot is taken as halfway between heel and toe, as the document defines it.
+feedback:
+  meets: The bar stayed over your midfoot through the rep.
+  doesNotMeet: The bar drifted away from your midfoot, which makes the same weight harder to move.
+  cue: >-
+    Keep your weight balanced over the middle of your feet. The document links forward drift to letting
+    the back angle flop forward out of the bottom.

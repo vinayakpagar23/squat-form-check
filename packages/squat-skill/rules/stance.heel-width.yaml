@@ -1,0 +1,11 @@
+id: stance.heel-width
+title: Heels about shoulder width
+criterion: Heels are about shoulder width apart.
+source:
+  refPages: [14, 19, 20, 32]
+  section: Generating hip drive; Figure 2-12
+  quote: with the heels about shoulder width apart
+sideView:
+  status: not_assessable
+  reason: Stance width runs across the camera's line of sight, so a side view can't measure it.
+howToCheck: Film once from the front, or have a partner check your heels line up under your shoulders.

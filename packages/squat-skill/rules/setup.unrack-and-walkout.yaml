@@ -1,0 +1,11 @@
+id: setup.unrack-and-walkout
+title: One step back from the rack
+criterion: The bar is unracked with both feet under it, and the lifter takes one step back.
+source:
+  refPages: [30, 31, 32]
+  section: Adding the bar; Figure 2-21
+  quote: One step back out of the rack with good form is enough
+sideView:
+  status: not_assessable
+  reason: This happens before the first rep and is usually not in the clip, so it isn't part of the rep analysis.
+howToCheck: Record from before the unrack if you want a coach to review it.

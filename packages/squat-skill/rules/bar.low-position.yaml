@@ -1,0 +1,13 @@
+id: bar.low-position
+title: Bar just below the spine of the scapula
+criterion: The bar sits low on the back, just under the spine of the shoulder blade.
+source:
+  refPages: [13, 29, 30, 35]
+  section: Adding the bar; Figure 2-19
+  quote: right below the spine of the scapula
+sideView:
+  status: not_assessable
+  reason: >-
+    The shoulder blade isn't visible and the pose model has no point for it, so the bar position on the
+    back can't be placed precisely enough.
+howToCheck: Feel for the bony ridge on top of your shoulder blade and set the bar just under it.

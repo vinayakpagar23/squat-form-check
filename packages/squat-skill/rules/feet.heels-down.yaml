@@ -1,0 +1,23 @@
+id: feet.heels-down
+title: Heels stay down
+criterion: The feet stay flat on the floor through the rep.
+source:
+  refPages: [22, 24]
+  section: Learning to Squat
+  quote: Your feet are flat on the floor
+sideView:
+  status: partial
+  reason: Heel lift shows from the side, but the heel point is often hidden by plates or poorly tracked.
+check:
+  metric: heel_lift
+  phase: whole_rep
+  params:
+    maxLift:
+      value: 0.08
+      unit: foot_length
+      from: app
+      note: Allows for tracking jitter. The document only says the feet stay flat.
+feedback:
+  meets: Your heels stayed down.
+  doesNotMeet: Your heels came up during the rep, so your weight moved toward your toes.
+  cue: Keep the weight over the middle of the whole foot. Driving the hips up, not forward, keeps it there.

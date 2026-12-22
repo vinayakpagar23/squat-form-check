@@ -4,3 +4,5 @@ coverage
 package-lock.json
 apps/frontend/public/mediapipe
 notes
+packages/squat-skill/RULES.md
+packages/squat-skill/generated

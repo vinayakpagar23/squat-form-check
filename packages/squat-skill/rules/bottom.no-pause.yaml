@@ -1,0 +1,23 @@
+id: bottom.no-pause
+title: No pause at the bottom
+criterion: The lifter goes down and immediately comes back up, using the rebound at the bottom.
+source:
+  refPages: [16, 32]
+  section: Squat Depth – Safety and Importance; Adding the bar
+  quote: don’t stop at the bottom. Just go down and immediately come back up
+sideView:
+  status: assessable
+  reason: Timing at the bottom shows clearly in the hip height over time.
+check:
+  metric: bottom_pause
+  phase: bottom
+  params:
+    maxPause:
+      value: 0.5
+      unit: s
+      from: app
+      note: The document says "immediately" without a number.
+feedback:
+  meets: You turned around at the bottom without stopping.
+  doesNotMeet: You paused at the bottom, which loses the rebound the document describes.
+  cue: Go down and come straight back up. The stretch at the bottom helps you drive out.

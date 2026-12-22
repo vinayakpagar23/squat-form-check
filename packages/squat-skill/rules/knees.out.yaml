@@ -1,0 +1,13 @@
+id: knees.out
+title: Knees shoved out
+criterion: Knees are pushed out so the thighs stay parallel to the feet.
+source:
+  refPages: [14, 21, 22, 33, 35]
+  section: Generating hip drive; The Important Things You're Going to Do Wrong
+  quote: knees shoved out so that the thighs stay parallel to the feet
+sideView:
+  status: not_assessable
+  reason: >-
+    Knees moving in or out is sideways movement, invisible from the side. The document names this as
+    the most common reason for missing depth, so it matters most when depth fails.
+howToCheck: Film from the front and check your knees track in line with your toes.

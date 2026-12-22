@@ -9,6 +9,7 @@ Work in progress.
 - **Frontend:** React, Vite, Tailwind, TanStack Query (`apps/frontend`)
 - **Backend:** Express 5 on Node 22, deployed as a Vercel function (`apps/backend`)
 - **Shared:** zod schemas, error codes and constants used by both apps (`packages/shared`)
+- **Skill:** the reference document as rules with page citations, which drive the assessment (`packages/squat-skill`, overview in [RULES.md](packages/squat-skill/RULES.md))
 
 ## Running it locally
 

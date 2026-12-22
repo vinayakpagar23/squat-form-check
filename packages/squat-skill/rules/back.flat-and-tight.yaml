@@ -1,0 +1,11 @@
+id: back.flat-and-tight
+title: Back flat and tight
+criterion: The back is held flat and rigid in lumbar and thoracic extension.
+source:
+  refPages: [11, 22, 32]
+  section: Learning to Squat; Figure 2-22
+  quote: Your back should be as flat as you can get it
+sideView:
+  status: not_assessable
+  reason: The pose model gives shoulders and hips but no points along the spine, so back curvature can't be measured.
+howToCheck: Ask a coach to watch from the side, or check the lower back in a side video frame by eye.

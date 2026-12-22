@@ -1,0 +1,23 @@
+{
+  "name": "@sfc/squat-skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsx scripts/build-skill.ts",
+    "watch": "tsx watch --include 'rules/**' --include SKILL.md --include skill.yaml scripts/build-skill.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

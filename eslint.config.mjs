@@ -17,6 +17,7 @@ const ROOT = import.meta.dirname;
 
 const TEST_FILES = ['**/*.test.{ts,tsx,js}', '**/test/**'];
 const CONFIG_FILES = ['*.config.{ts,mjs,js}', '**/*.config.{ts,mjs,js}'];
+const SCRIPT_FILES = ['**/scripts/**'];
 
 // Code that runs in both the browser and Node must not pull in either side's libraries.
 const ISOMORPHIC_BANNED = {
@@ -105,7 +106,7 @@ export default defineConfig(
       'import-x/no-self-import': 'error',
       'import-x/no-extraneous-dependencies': [
         'error',
-        { devDependencies: [...TEST_FILES, ...CONFIG_FILES] },
+        { devDependencies: [...TEST_FILES, ...CONFIG_FILES, ...SCRIPT_FILES] },
       ],
 
       // Flags every obj[key]; too noisy to be useful with typed keys.
@@ -124,7 +125,7 @@ export default defineConfig(
 
   {
     name: 'project/node',
-    files: ['apps/backend/**', ...CONFIG_FILES, 'api/**'],
+    files: ['apps/backend/**', ...CONFIG_FILES, ...SCRIPT_FILES, 'api/**'],
     languageOptions: { globals: globals.node },
   },
 
@@ -218,8 +219,20 @@ export default defineConfig(
 
   {
     name: 'project/isomorphic-packages',
-    files: ['packages/shared/**/*.ts', 'packages/squat-engine/**/*.ts'],
+    files: [
+      'packages/shared/**/*.ts',
+      'packages/squat-engine/**/*.ts',
+      'packages/squat-skill/src/**/*.ts',
+    ],
+    ignores: TEST_FILES,
     rules: { 'no-restricted-imports': ['error', ISOMORPHIC_BANNED] },
+  },
+
+  {
+    name: 'project/tooling-fs',
+    files: [...SCRIPT_FILES, ...TEST_FILES],
+    // Build scripts and tests read the repo's own files by computed path.
+    rules: { 'security/detect-non-literal-fs-filename': 'off' },
   },
 
   {

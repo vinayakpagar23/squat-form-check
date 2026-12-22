@@ -1,0 +1,13 @@
+id: grip.wrists-straight
+title: Thumbs over the bar, wrists straight
+criterion: Thumbs sit on top of the bar and the wrists are in line with the forearms.
+source:
+  refPages: [27, 28, 29]
+  section: Adding the bar; Figure 2-18
+  quote: >-
+    The thumbs should be placed on top of the bar so that the wrists can be held in a straight line with
+    the forearms
+sideView:
+  status: not_assessable
+  reason: Hand and thumb detail is too small to resolve, and the far hand is hidden.
+howToCheck: Check your grip in a mirror or close-up photo before the set.
