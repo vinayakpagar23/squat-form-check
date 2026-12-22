@@ -1,34 +1,45 @@
-import type { TTrack } from '@sfc/shared';
+import type { TAssessmentResponse, TTrack } from '@sfc/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { ApiError } from '@/lib/api';
 import { logger } from '@/lib/logger';
+import { postAssessment } from '@/service/api/assessments.api';
 import type { TAnalysisProgress } from '@/vision/analyze-video';
 import { probeVideo } from '@/vision/intake/probe-video';
 import { VideoCheckError } from '@/vision/intake/video-check-error';
 import type { TNormalizedPoint, TVideoInfo } from '@/vision/types';
 
-type TClip = { file: File; url: string; info: TVideoInfo };
+export type TClip = { file: File; url: string; info: TVideoInfo };
 
 export type TAnalysisState =
   | { step: 'pick'; error?: string }
   | { step: 'checking' }
   | { step: 'tap'; clip: TClip }
   | { step: 'tracking'; clip: TClip; progress: TAnalysisProgress }
-  | { step: 'done'; clip: TClip; track: TTrack };
+  | { step: 'assessing'; clip: TClip; track: TTrack }
+  | { step: 'report'; clip: TClip; track: TTrack; result: TAssessmentResponse }
+  | { step: 'assess_failed'; clip: TClip; track: TTrack; error: string };
 
 const TRACKING_FAILED =
   'Tracking failed in this browser. Try again, or use a recent Chrome, Edge or Safari on a computer.';
 
-const messageFor = (error: unknown): string => {
+const trackingMessage = (error: unknown): string => {
   if (error instanceof VideoCheckError) return error.message;
   logger.error('Video analysis failed', error);
   return TRACKING_FAILED;
+};
+
+const assessmentMessage = (error: unknown): string => {
+  if (error instanceof ApiError) return error.message;
+  logger.error('Assessment failed', error);
+  return 'The assessment could not be completed. Try again in a moment.';
 };
 
 type TAnalysis = {
   state: TAnalysisState;
   pick: (file: File) => Promise<void>;
   track: (clip: TClip, barSeed: TNormalizedPoint | null) => Promise<void>;
+  retryAssessment: () => Promise<void>;
   reset: () => void;
 };
 
@@ -57,40 +68,64 @@ export const useAnalysis = (): TAnalysis => {
         setState({ step: 'tap', clip: { file, url, info } });
       } catch (error) {
         release();
-        setState({ step: 'pick', error: messageFor(error) });
+        setState({ step: 'pick', error: trackingMessage(error) });
       }
     },
     [release],
   );
 
-  const track = useCallback(async (clip: TClip, barSeed: TNormalizedPoint | null) => {
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const onProgress = (progress: TAnalysisProgress): void => {
-      if (!controller.signal.aborted) setState({ step: 'tracking', clip, progress });
-    };
-
+  const assessTrack = useCallback(async (clip: TClip, tracked: TTrack, signal: AbortSignal) => {
+    setState({ step: 'assessing', clip, track: tracked });
     try {
-      // MediaPipe is large, so it only loads once someone actually analyses a video.
-      const { analyzeVideo } = await import('@/vision/analyze-video');
-      const result = await analyzeVideo({
-        url: clip.url,
-        info: clip.info,
-        barSeed,
-        onProgress,
-        signal: controller.signal,
-      });
-      if (!controller.signal.aborted) setState({ step: 'done', clip, track: result });
+      const result = await postAssessment(tracked);
+      if (!signal.aborted) setState({ step: 'report', clip, track: tracked, result });
     } catch (error) {
-      if (controller.signal.aborted) return;
-      setState({ step: 'pick', error: messageFor(error) });
+      if (!signal.aborted) {
+        setState({ step: 'assess_failed', clip, track: tracked, error: assessmentMessage(error) });
+      }
     }
   }, []);
+
+  const track = useCallback(
+    async (clip: TClip, barSeed: TNormalizedPoint | null) => {
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const onProgress = (progress: TAnalysisProgress): void => {
+        if (!controller.signal.aborted) setState({ step: 'tracking', clip, progress });
+      };
+
+      let tracked: TTrack;
+      try {
+        // MediaPipe is large, so it only loads once someone actually analyses a video.
+        const { analyzeVideo } = await import('@/vision/analyze-video');
+        tracked = await analyzeVideo({
+          url: clip.url,
+          info: clip.info,
+          barSeed,
+          onProgress,
+          signal: controller.signal,
+        });
+      } catch (error) {
+        if (!controller.signal.aborted) setState({ step: 'pick', error: trackingMessage(error) });
+        return;
+      }
+      if (!controller.signal.aborted) await assessTrack(clip, tracked, controller.signal);
+    },
+    [assessTrack],
+  );
+
+  // Tracking is the slow part, so a failed assessment is retried without tracking again.
+  const retryAssessment = useCallback(async () => {
+    if (state.step !== 'assess_failed') return;
+    const controller = new AbortController();
+    abortRef.current = controller;
+    await assessTrack(state.clip, state.track, controller.signal);
+  }, [assessTrack, state]);
 
   const reset = useCallback(() => {
     release();
     setState({ step: 'pick' });
   }, [release]);
 
-  return { state, pick, track, reset };
+  return { state, pick, track, retryAssessment, reset };
 };

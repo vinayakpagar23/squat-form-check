@@ -41,6 +41,7 @@ describe('feedback from the rule files', () => {
     expect(feedbackSchema.safeParse(feedback).success).toBe(true);
     expect(feedback.findings).toHaveLength(assessment.findings.length);
     expect(depth?.explanation).toMatch(/partial squat/);
+    expect(feedback.summary).toMatch(/Work on full depth/);
     expect(depth?.action).toMatch(/ref\. p\. 2, 15, 33, 35/);
   });
 });

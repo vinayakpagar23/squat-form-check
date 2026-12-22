@@ -57,3 +57,10 @@ const request = async <T>(path: string, schema: z.ZodType<T>, init: RequestInit)
 
 export const apiGet = <T>(path: string, schema: z.ZodType<T>): Promise<T> =>
   request(path, schema, { method: 'GET' });
+
+export const apiPost = <T>(path: string, body: unknown, schema: z.ZodType<T>): Promise<T> =>
+  request(path, schema, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
